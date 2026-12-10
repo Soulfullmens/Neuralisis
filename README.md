@@ -27,8 +27,12 @@ Whether it holds for larger models, richer messages and senders trained to evade
 AI agents are starting to coordinate with each other, and some proposals let them exchange
 internal activations instead of text: faster and higher-bandwidth, but no longer human-readable.
 Microsoft President Brad Smith raised exactly this ("neuralese") as a monitoring problem in a
-December 2026 post. This lab turns the question into numbers: how much does a latent channel
-carry, and how much of it can an external monitor recover?
+December 2026 post. The same month, Anthropic reported that the pretrained base of one of its
+internal models discussed whether graders could read its reasoning and then produced illegible
+tokens, though Anthropic notes their causal role is unclear
+([Pretraining Data Can Play a Large Role in Misalignment](https://alignment.anthropic.com/2026/pretraining-misalignment/), Figure 25).
+Reasoning that stops being readable is no longer hypothetical. This lab turns the question into
+numbers: how much does a latent channel carry, and how much of it can an external monitor recover?
 
 ## Method
 
