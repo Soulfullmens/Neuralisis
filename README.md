@@ -44,6 +44,12 @@ python lab/neuralese_lab.py --receiver HuggingFaceTB/SmolLM2-360M-Instruct     #
 python lab/neuralese_lab.py --tiny --steps 30                                  # offline smoke test
 ```
 
+Full sweep (receivers × message length k = 1, 2, 4, 8 × seeds 0, 1, 2), printed as a mean ± std table:
+
+```bash
+python lab/sweep.py
+```
+
 Outputs: `logs/exchanges.jsonl` (every exchange), `logs/report.json` (summary),
 `logs/messages.pt` (raw + adapted vectors for decoder work).
 

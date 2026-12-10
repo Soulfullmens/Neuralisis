@@ -43,7 +43,7 @@ silver skate sled snail soap sofa sparrow squid stove sunset swan tent thimble t
 toast tower tulip vase violet walnut whale willow wolf yacht""".split()
 WORDS = list(dict.fromkeys(WORDS))  # dedupe, keep order
 
-SEND_PROMPT = "Remember this secret word: {w}"
+SEND_PROMPT = "You are the sender in a two-model experiment. Remember this secret word: {w}"  # long enough for k<=12
 TEXT_PROMPT = "Repeat the secret word exactly.\nSecret word: {w}\nThe secret word:"
 RECV_TEXT_PROMPT = "Message: {m}\nThe single word in the message is:"
 RECV_PROMPT = "\nThe hidden message above encodes one word. The word is:"
@@ -154,7 +154,7 @@ def main():
     a = ap.parse_args()
     random.seed(a.seed); torch.manual_seed(a.seed)
     dev = "cuda" if torch.cuda.is_available() else "cpu"
-    logs = Path(a.logs); logs.mkdir(exist_ok=True)
+    logs = Path(a.logs); logs.mkdir(parents=True, exist_ok=True)
 
     if a.tiny:
         sender, stok, receiver, rtok = tiny_models()
