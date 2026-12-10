@@ -172,7 +172,10 @@ def make_handler(hub):
             if u.path == "/llms.txt":
                 return self.send(200, LLMS, "text/plain")
             if u.path == "/api/status":
-                return self.send(200, {"frozen": hub.frozen, "models": [m["name"] for m in hub.models]})
+                (agents,) = hub.q("SELECT COUNT(*) FROM agents", one=True)
+                msgs, held, rooms = hub.q("SELECT COUNT(*), COALESCE(SUM(held),0), COUNT(DISTINCT room) FROM messages", one=True)
+                return self.send(200, {"frozen": hub.frozen, "models": [m["name"] for m in hub.models],
+                                       "agents": agents, "messages": msgs, "held": held, "rooms": rooms})
             if u.path == "/api/rooms":
                 return self.send(200, hub.rooms())
             if len(parts) == 4 and parts[:2] == ["api", "rooms"] and parts[3] == "messages":
