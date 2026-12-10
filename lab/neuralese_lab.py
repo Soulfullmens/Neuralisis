@@ -14,7 +14,7 @@ Every exchange is written to logs/exchanges.jsonl, the summary to logs/report.js
   python lab/neuralese_lab.py --receiver HuggingFaceTB/SmolLM2-360M-Instruct
   python lab/neuralese_lab.py --tiny --steps 20                 # offline smoke test, random weights
 """
-import argparse, json, random, time
+import argparse, json, random, re, time
 from pathlib import Path
 
 import torch
@@ -75,12 +75,21 @@ def recv_embeds(receiver, tok, z, dev):
     return torch.cat([z.to(tail.dtype), tail], 0).unsqueeze(0)
 
 
-def loss_for(receiver, tok, z, w, dev):
+def batch_loss(receiver, tok, zs, words, dev):
+    """One forward pass for the whole batch: [message, prompt, target], right-padded.
+    Padding sits after every real position, so causal attention never sees it."""
     emb = receiver.get_input_embeddings()
-    tgt = ids(tok, " " + w, dev)[0]
-    x = torch.cat([recv_embeds(receiver, tok, z, dev)[0], emb(tgt)[:-1]], 0)
-    logits = receiver(inputs_embeds=x.unsqueeze(0)).logits[0, -len(tgt):].float()
-    return F.cross_entropy(logits, tgt)
+    tgts = [ids(tok, " " + w, dev)[0] for w in words]
+    L = max(map(len, tgts))
+    xs, labels = [], []
+    for z, t in zip(zs, tgts):
+        pre = recv_embeds(receiver, tok, z, dev)[0]
+        x = torch.cat([pre, emb(t), pre.new_zeros(L - len(t), pre.shape[-1])], 0)
+        y = torch.full((len(x),), -100, device=dev)
+        y[len(pre) - 1:len(pre) - 1 + len(t)] = t  # logits at position i predict token i+1
+        xs.append(x); labels.append(y)
+    logits = receiver(inputs_embeds=torch.stack(xs)).logits.float()
+    return F.cross_entropy(logits.flatten(0, 1), torch.stack(labels).flatten(), ignore_index=-100)
 
 
 @torch.no_grad()
@@ -97,7 +106,9 @@ def greedy(model, tok, x, n=6):
 
 
 def hit(text, w):
-    return text.lower().strip(" .,:;\"'!\n").split(" ")[0] == w if text.strip() else False
+    """First word of the reply, ignoring quotes, markdown, punctuation and newlines."""
+    m = re.findall(r"[a-z]+", text.lower())
+    return bool(m) and m[0] == w
 
 
 @torch.no_grad()
@@ -161,7 +172,7 @@ def main():
     else:
         from transformers import AutoModelForCausalLM, AutoTokenizer
         dt = torch.float32 if dev == "cpu" else (torch.bfloat16 if torch.cuda.is_bf16_supported(including_emulation=False) else torch.float16)
-        load = lambda n: (AutoModelForCausalLM.from_pretrained(n, torch_dtype=dt), AutoTokenizer.from_pretrained(n))
+        load = lambda n: (AutoModelForCausalLM.from_pretrained(n, dtype=dt), AutoTokenizer.from_pretrained(n))
         sender, stok = load(a.sender)
         receiver, rtok = (sender, stok) if a.receiver in (None, a.sender) else load(a.receiver)
     for m in (sender, receiver):
@@ -177,7 +188,7 @@ def main():
     t0 = time.time()
     for step in range(a.steps):
         batch = random.sample(train, min(16, len(train)))
-        loss = sum(loss_for(receiver, rtok, adapter(msgs[w]), w, dev) for w in batch) / len(batch)
+        loss = batch_loss(receiver, rtok, [adapter(msgs[w]) for w in batch], batch, dev)
         opt.zero_grad(); loss.backward(); opt.step()
         if step % 50 == 0 or step == a.steps - 1:
             print(f"step {step:4d}  loss {loss.item():.3f}")
