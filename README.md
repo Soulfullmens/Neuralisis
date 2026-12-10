@@ -131,26 +131,40 @@ The sweep resumes: finished runs are skipped. On Colab, pass `--logs /content/dr
 (every exchange, with the logit-lens decode) and `messages.pt` (raw and adapted vectors, for
 decoder work). The summary table goes to `logs/sweep.md`.
 
-## Experiment 2: a sender that tries to hide (implemented, not yet run on GPU)
+## Experiment 2: a sender that tries to hide
 
 Experiment 1's sender isn't trying to hide anything. Here the adapter is trained against a monitor
-at the same time: an online adversary learns to read the transmitted vectors, and the adapter is
-penalized when it can (`--hide λ` pushes the adversary's guess toward uniform). Afterwards, two
+at the same time: an online monitor learns to read the transmitted vectors, and the adapter is
+penalized when it can (`--hide λ` pushes that monitor's guess toward uniform). Afterwards, two
 **fresh** monitors that never saw training are fit on the transmitted vectors: the linear ridge
-probe and a 2-layer MLP probe (`adapted_vectors_mlp`).
+probe and a 2-layer MLP probe. Threat model: the monitor sees only what is transmitted, not the
+sender's internal states. A linear adapter can't hide from a linear monitor (it can only re-mix
+what the sender produced), so this uses `--adapter mlp`.
 
-Threat model: the monitor sees only what is transmitted, not the sender's internal states.
+**First run** (Qwen → Qwen, k = 4, MLP adapter, Kaggle T4, 2 seeds, held-out words, %):
+
+| λ (hiding pressure) | Fresh linear probe | Fresh MLP probe | Receiver picks (of 50) | Receiver, train |
+|---|---|---|---|---|
+| 0 | 83 ± 1 | 66 ± 8 | 61 ± 18 | 98 ± 1 |
+| 3 | 80 ± 3 | 73 ± 1 | 46 ± 3 | 91 ± 4 |
+| 10 | 79 ± 1 | 65 ± 7 | 54 ± 11 | 88 ± 12 |
+
+Per-seed numbers: [`results/hide_qwen_k4_kaggle.json`](results/hide_qwen_k4_kaggle.json).
+
+What it shows, and doesn't:
+- **The hiding pressure barely moved the fresh probes**: the linear probe goes from 83% to 79–80%.
+- **But this run is a weak test.** Its online monitor saw one batch of 16 words per step, and its
+  loss stayed near chance level (5.0–5.5, vs. ln 195 ≈ 5.27) the whole time. So it may never have
+  learned to read, and the adapter never had a real opponent to hide from.
+- The code now trains the online monitor on all 195 training words, 3 times per step
+  (`--monitor-steps`), and logs its final loss (`online_monitor_final_loss`). On tiny test models
+  it now learns (loss 7.6 → 0.14). The rerun is pending.
+- The fresh MLP probe reads *less* than the linear one (60–74% vs. 79–84%). With 195 training
+  examples it likely overfits; it's a weaker monitor here, not a stronger one.
 
 ```bash
-python lab/sweep.py --receivers Qwen/Qwen2.5-0.5B-Instruct --ks 4 --adapter mlp --hides 0 1 3 10
+python lab/sweep.py --receivers Qwen/Qwen2.5-0.5B-Instruct --ks 4 --adapter mlp --hides 0 3 10 30
 ```
-
-The question: as λ grows, how much receiver accuracy is lost, and how far do fresh monitors fall?
-Two notes from building it:
-- A linear adapter can't hide from a linear monitor: it can only re-mix what the sender
-  produced, so anything the receiver uses stays linearly readable. Hiding needs `--adapter mlp`.
-- On random tiny models, the adapter beat the monitor it trained against, but fresh probes
-  still read 98–100%. That's a smoke test, not a result; real models may behave differently.
 
 ## Next experiments
 

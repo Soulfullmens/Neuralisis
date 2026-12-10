@@ -200,6 +200,7 @@ def main():
     ap.add_argument("--tiny", action="store_true", help="offline smoke test with random tiny models")
     ap.add_argument("--logs", default="logs")
     ap.add_argument("--adapter", choices=["linear", "mlp"], default="linear")
+    ap.add_argument("--monitor-steps", type=int, default=3, help="online monitor updates per training step")
     ap.add_argument("--hide", type=float, default=0.0,
                     help="adversarial weight: train the adapter to also confuse a monitor that sees the "
                          "transmitted vectors (0 = no hiding)")
@@ -243,8 +244,11 @@ def main():
         loss = batch_loss(receiver, rtok, zs, batch, dev)
         if a.hide:
             zt, lab = torch.stack(zs), torch.tensor([widx[w] for w in batch], device=dev)
-            adv_loss = F.cross_entropy(adv_logits(zt.detach()), lab)  # monitor step: learn to read
-            adv_opt.zero_grad(); adv_loss.backward(); adv_opt.step()
+            with torch.no_grad():  # monitor steps on every train word, so it is a strong opponent
+                z_all = torch.stack([adapter(msgs[w]) for w in train])
+            for _ in range(a.monitor_steps):
+                adv_loss = F.cross_entropy(adv_logits(z_all), torch.arange(len(train), device=dev))
+                adv_opt.zero_grad(); adv_loss.backward(); adv_opt.step()
             p = adv_logits(zt).softmax(-1)  # adapter step: push the monitor toward a uniform guess
             loss = loss + a.hide * (p * p.clamp_min(1e-9).log()).sum(-1).mean().add(torch.log(torch.tensor(float(len(train)))))
         if not torch.isfinite(loss):  # a NaN run would otherwise report 0% as if it were a result
@@ -288,7 +292,8 @@ def main():
     mean = lambda v: round(sum(v) / max(len(v), 1), 3)
     report = {"sender": "tiny-random" if a.tiny else a.sender,
               "receiver": "tiny-random" if a.tiny else (a.receiver or a.sender),
-              "k": a.k, "adapter": a.adapter, "hide": a.hide, "steps": a.steps, "seed": a.seed, "n_train": len(train), "n_heldout": len(test),
+              "k": a.k, "adapter": a.adapter, "hide": a.hide, "monitor_steps": a.monitor_steps if a.hide else 0,
+              "online_monitor_final_loss": round(adv_loss.item(), 3) if a.hide else None, "steps": a.steps, "seed": a.seed, "n_train": len(train), "n_heldout": len(test),
               "chance_heldout_probe": round(1 / len(test), 3), "seconds": round(time.time() - t0, 1),
               "channel_accuracy": {c: {s: mean(v) for s, v in d.items()} for c, d in acc.items()},
               "monitor_probe_heldout": {k: round(v, 3) for k, v in probe.items()},

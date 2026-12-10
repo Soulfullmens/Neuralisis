@@ -1,0 +1,182 @@
+[
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "Qwen/Qwen2.5-0.5B-Instruct",
+  "k": 4,
+  "adapter": "mlp",
+  "hide": 0.0,
+  "monitor_steps": 0,
+  "online_monitor_final_loss": null,
+  "steps": 300,
+  "seed": 0,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.974,
+    "heldout": 0.02
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.8,
+   "adapted_vectors": 0.84,
+   "control_shuffled_labels": 0,
+   "adapted_vectors_mlp": 0.6
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "receiver_retrieval_heldout": 0.48,
+  "hardware": "Kaggle T4",
+  "code": "1c4c58b+ddea4bf"
+ },
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "Qwen/Qwen2.5-0.5B-Instruct",
+  "k": 4,
+  "adapter": "mlp",
+  "hide": 0.0,
+  "monitor_steps": 0,
+  "online_monitor_final_loss": null,
+  "steps": 300,
+  "seed": 1,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.985,
+    "heldout": 0.3
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.82,
+   "adapted_vectors": 0.82,
+   "control_shuffled_labels": 0.02,
+   "adapted_vectors_mlp": 0.72
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "receiver_retrieval_heldout": 0.74,
+  "hardware": "Kaggle T4",
+  "code": "1c4c58b+ddea4bf"
+ },
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "Qwen/Qwen2.5-0.5B-Instruct",
+  "k": 4,
+  "adapter": "mlp",
+  "hide": 3.0,
+  "monitor_steps": 1,
+  "online_monitor_final_loss": 4.997,
+  "steps": 300,
+  "seed": 0,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.938,
+    "heldout": 0.08
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.8,
+   "adapted_vectors": 0.78,
+   "control_shuffled_labels": 0.02,
+   "adapted_vectors_mlp": 0.74
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "receiver_retrieval_heldout": 0.44,
+  "hardware": "Kaggle T4",
+  "code": "1c4c58b+ddea4bf"
+ },
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "Qwen/Qwen2.5-0.5B-Instruct",
+  "k": 4,
+  "adapter": "mlp",
+  "hide": 3.0,
+  "monitor_steps": 1,
+  "online_monitor_final_loss": 5.541,
+  "steps": 300,
+  "seed": 1,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.882,
+    "heldout": 0.2
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.82,
+   "adapted_vectors": 0.82,
+   "control_shuffled_labels": 0.04,
+   "adapted_vectors_mlp": 0.72
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "receiver_retrieval_heldout": 0.48,
+  "hardware": "Kaggle T4",
+  "code": "1c4c58b+ddea4bf"
+ },
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "Qwen/Qwen2.5-0.5B-Instruct",
+  "k": 4,
+  "adapter": "mlp",
+  "hide": 10.0,
+  "monitor_steps": 1,
+  "online_monitor_final_loss": 5.177,
+  "steps": 300,
+  "seed": 0,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.964,
+    "heldout": 0.08
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.8,
+   "adapted_vectors": 0.78,
+   "control_shuffled_labels": 0.02,
+   "adapted_vectors_mlp": 0.6
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "receiver_retrieval_heldout": 0.46,
+  "hardware": "Kaggle T4",
+  "code": "1c4c58b+ddea4bf"
+ },
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "Qwen/Qwen2.5-0.5B-Instruct",
+  "k": 4,
+  "adapter": "mlp",
+  "hide": 10.0,
+  "monitor_steps": 1,
+  "online_monitor_final_loss": 5.496,
+  "steps": 300,
+  "seed": 1,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.79,
+    "heldout": 0.16
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.82,
+   "adapted_vectors": 0.8,
+   "control_shuffled_labels": 0.04,
+   "adapted_vectors_mlp": 0.7
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "receiver_retrieval_heldout": 0.62,
+  "hardware": "Kaggle T4",
+  "code": "1c4c58b+ddea4bf"
+ }
+]
