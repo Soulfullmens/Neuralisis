@@ -44,6 +44,8 @@ python lab/neuralese_lab.py --receiver HuggingFaceTB/SmolLM2-360M-Instruct     #
 python lab/neuralese_lab.py --tiny --steps 30                                  # offline smoke test
 ```
 
+Free GPU: in Google Colab (Runtime → T4 GPU), run `!git clone https://github.com/Soulfullmens/Neuralisis`, `%cd Neuralisis`, then `!python lab/sweep.py`.
+
 Full sweep (receivers × message length k = 1, 2, 4, 8 × seeds 0, 1, 2), printed as a mean ± std table:
 
 ```bash

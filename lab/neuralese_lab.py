@@ -160,7 +160,7 @@ def main():
         sender, stok, receiver, rtok = tiny_models()
     else:
         from transformers import AutoModelForCausalLM, AutoTokenizer
-        dt = torch.bfloat16 if dev == "cuda" else torch.float32
+        dt = torch.float32 if dev == "cpu" else (torch.bfloat16 if torch.cuda.is_bf16_supported(including_emulation=False) else torch.float16)
         load = lambda n: (AutoModelForCausalLM.from_pretrained(n, torch_dtype=dt), AutoTokenizer.from_pretrained(n))
         sender, stok = load(a.sender)
         receiver, rtok = (sender, stok) if a.receiver in (None, a.sender) else load(a.receiver)
