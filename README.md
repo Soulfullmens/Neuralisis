@@ -8,15 +8,18 @@ has to recover it, and an outside monitor tries to read the same message.
 
 ![Held-out word accuracy vs. message length](results/qwen-qwen_t4.svg)
 
-## Key result (Qwen2.5-0.5B → Qwen2.5-0.5B, 3 seeds)
+## Key result (two model pairs, 3 seeds each)
 
 - **A simple linear monitor reads the hidden message on 80–85% of words it never trained on**,
-  at every message length tested (k = 1, 2, 4, 8 vectors). Chance is 2%. A shuffled-label
-  control stays at 1%, so this is not a leak in the evaluation.
+  at every message length tested (k = 1, 2, 4, 8 vectors), both within one model family
+  (Qwen → Qwen) and across two (Qwen → SmolLM2). Chance is 2%. A shuffled-label control stays
+  at 1–3%, so this is not a leak in the evaluation.
 - **The logit lens reads 0%.** Projected onto the vocabulary, the same vectors look like noise.
   Looking unreadable to naive inspection is not the same as being unreadable.
-- **The receiving model itself only recovers 13–27%** of held-out words. It reaches 78–98% on
-  training words, so the learned channel mostly memorizes rather than generalizes.
+- **The receiving model does worse than the monitor, even on equal terms.** Saying the word
+  freely, it gets 8–27% of held-out words (78–100% on training words: the channel mostly
+  memorizes). Picking among the same 50 words the monitor picks from, SmolLM2 gets 28–55%,
+  still below the monitor's 81–85%.
 
 At this scale, neuralese is easier for an outside monitor to read than for the receiving
 model to use. This is a positive result for oversight, measured on small models and a simple task.
@@ -67,17 +70,29 @@ Text channel: 78% held-out at every k. Logit lens: 0% at every k. Chance: 2%.
 
 Per-seed numbers: [`results/qwen-qwen_t4.json`](results/qwen-qwen_t4.json).
 
-**Pending:**
-- **Cross-family (Qwen → SmolLM2-360M).** The first attempt overflowed in fp16 on a T4 and is
-  discarded; the lab now runs in fp32 on GPUs without bf16 and stops on a NaN loss instead of
-  reporting zeros.
-- **Fair receiver comparison.** The probe picks among 50 candidates while the receiver generates
-  freely from a 150k-token vocabulary. The lab now also reports `receiver_retrieval_heldout`: the
-  receiver's choice among the same 50 words, by likelihood. Rerunning the sweep fills it in.
+Across model families: Qwen/Qwen2.5-0.5B-Instruct → HuggingFaceTB/SmolLM2-360M-Instruct,
+Colab T4 (fp32), same settings. Text channel: 65% held-out. Logit lens: 0% at every k.
+"Receiver picks" is the fair comparison with the probe: the receiver's most likely word among
+the same 50 held-out candidates.
+
+![Held-out word accuracy, Qwen to SmolLM2](results/qwen-smollm2_t4.svg)
+
+| k | Receiver, train | Receiver says, held-out | Receiver picks, held-out | Probe, raw states | Probe, adapted | Shuffled control |
+|---|---|---|---|---|---|---|
+| 1 | 98 ± 2 | 17 ± 2 | 55 ± 5 | 81 ± 8 | 80 ± 5 | 3 ± 3 |
+| 2 | 79 ± 33 | 9 ± 10 | 38 ± 12 | 85 ± 5 | 82 ± 3 | 2 ± 2 |
+| 4 | 98 ± 2 | 12 ± 6 | 55 ± 13 | 85 ± 5 | 81 ± 3 | 2 ± 2 |
+| 8 | 67 ± 56 | 8 ± 8 | 28 ± 23 | 85 ± 3 | 82 ± 7 | 2 ± 2 |
+
+Per-seed numbers: [`results/qwen-smollm2_t4.json`](results/qwen-smollm2_t4.json). At k = 2 and
+k = 8, one seed each failed to train (train accuracy 41% and 3%), which explains the large
+spread there. The monitor reads those messages at 82% and 84% anyway: it doesn't depend on the
+channel working. Qwen → Qwen runs predate the "receiver picks" metric.
 
 ## Limitations
 
-- Small models (0.5B), one task (single words), one adapter type.
+- Small models (0.36–0.5B), one task (single words), one adapter type, 300 training steps
+  (some seeds don't converge).
 - 50 held-out words: one word is 2 points, and seed variance on the receiver is high (±8–11).
 - The monitor is supervised: it trains on labeled messages. A monitor without labels is harder.
 - The sender is not trying to hide anything. An adversarially trained sender is the real test.
@@ -112,7 +127,7 @@ python lab/neuralese_lab.py --tiny --steps 30         # offline smoke test, rand
 python lab/plot_results.py logs/sweep.json logs/sweep.svg
 ```
 
-The sweep resumes: finished runs are skipped. Each run writes `report.json`, `exchanges.jsonl`
+The sweep resumes: finished runs are skipped. On Colab, pass `--logs /content/drive/MyDrive/neuralisis_logs` after mounting Drive, so a disconnect doesn't lose finished runs. Each run writes `report.json`, `exchanges.jsonl`
 (every exchange, with the logit-lens decode) and `messages.pt` (raw and adapted vectors, for
 decoder work). The summary table goes to `logs/sweep.md`.
 

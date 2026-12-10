@@ -54,11 +54,14 @@ class Adapter(nn.Module):
     can't hide from a linear monitor: anything the receiver can use stays linearly recoverable."""
     def __init__(self, d_in, d_out, kind="linear"):
         super().__init__()
-        self.net = (nn.Sequential(nn.LayerNorm(d_in), nn.Linear(d_in, d_out)) if kind == "linear" else
-                    nn.Sequential(nn.LayerNorm(d_in), nn.Linear(d_in, 2 * d_out), nn.GELU(), nn.Linear(2 * d_out, d_out)))
+        self.net = nn.Sequential(nn.LayerNorm(d_in), nn.Linear(d_in, d_out))
+        self.mlp = None
+        if kind == "mlp":  # residual branch, zero-initialized: starts as the linear adapter, then can bend.
+            self.mlp = nn.Sequential(nn.LayerNorm(d_in), nn.Linear(d_in, 2 * d_out), nn.GELU(), nn.Linear(2 * d_out, d_out))
+            nn.init.zeros_(self.mlp[-1].weight); nn.init.zeros_(self.mlp[-1].bias)
 
     def forward(self, x):
-        return self.net(x)
+        return self.net(x) + (self.mlp(x) if self.mlp is not None else 0)
 
 
 def ids(tok, text, dev):

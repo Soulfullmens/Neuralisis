@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="800" height="600" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<rect width="400" height="300" fill="#ffffff"/>
+<text x="12" y="20" font-size="12.5" font-weight="600" fill="#1f1f1f">Held-out word accuracy vs. message length</text>
+<text x="12" y="36" font-size="10" fill="#5c5c5c">Qwen2.5-0.5B-Instruct → SmolLM2-360M-Instruct, mean ± 1 SD over 3 seeds</text>
+<line x1="40" x2="280" y1="242" y2="242" stroke="#ececec"/>
+<text x="34" y="245" font-size="9" fill="#5c5c5c" text-anchor="end">0%</text>
+<line x1="40" x2="280" y1="194.5" y2="194.5" stroke="#ececec"/>
+<text x="34" y="197.5" font-size="9" fill="#5c5c5c" text-anchor="end">25%</text>
+<line x1="40" x2="280" y1="147.0" y2="147.0" stroke="#ececec"/>
+<text x="34" y="150.0" font-size="9" fill="#5c5c5c" text-anchor="end">50%</text>
+<line x1="40" x2="280" y1="99.5" y2="99.5" stroke="#ececec"/>
+<text x="34" y="102.5" font-size="9" fill="#5c5c5c" text-anchor="end">75%</text>
+<line x1="40" x2="280" y1="52" y2="52" stroke="#ececec"/>
+<text x="34" y="55" font-size="9" fill="#5c5c5c" text-anchor="end">100%</text>
+<text x="40.0" y="256" font-size="9" fill="#5c5c5c" text-anchor="middle">1</text>
+<text x="120.0" y="256" font-size="9" fill="#5c5c5c" text-anchor="middle">2</text>
+<text x="200.0" y="256" font-size="9" fill="#5c5c5c" text-anchor="middle">4</text>
+<text x="280.0" y="256" font-size="9" fill="#5c5c5c" text-anchor="middle">8</text>
+<text x="160.0" y="269" font-size="9" fill="#5c5c5c" text-anchor="middle">vectors per message (k)</text>
+<line x1="40" x2="280" y1="238.2" y2="238.2" stroke="#8a8a8a" stroke-dasharray="3 3"/>
+<line x1="40.0" x2="40.0" y1="72.10914950622262" y2="102.8241838271107" stroke="#257de0" stroke-width="1.5" opacity=".45"/>
+<line x1="120.0" x2="120.0" y1="72.357609241651" y2="89.90905742501565" stroke="#257de0" stroke-width="1.5" opacity=".45"/>
+<line x1="200.0" x2="200.0" y1="72.357609241651" y2="89.90905742501565" stroke="#257de0" stroke-width="1.5" opacity=".45"/>
+<line x1="280.0" x2="280.0" y1="75.32873745305592" y2="86.93792921361074" stroke="#257de0" stroke-width="1.5" opacity=".45"/>
+<polyline fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" points="40.0,87.46666666666667 120.0,81.13333333333333 200.0,81.13333333333333 280.0,81.13333333333333"/>
+<circle cx="40.0" cy="87.46666666666667" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="120.0" cy="81.13333333333333" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="200.0" cy="81.13333333333333" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="280.0" cy="81.13333333333333" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="40.0" x2="40.0" y1="111.223002535362" y2="127.04366413130464" stroke="#00b894" stroke-width="1.5" opacity=".45"/>
+<line x1="120.0" x2="120.0" y1="111.223002535362" y2="127.04366413130464" stroke="#00b894" stroke-width="1.5" opacity=".45"/>
+<line x1="200.0" x2="200.0" y1="111.223002535362" y2="127.04366413130464" stroke="#00b894" stroke-width="1.5" opacity=".45"/>
+<line x1="280.0" x2="280.0" y1="111.223002535362" y2="127.04366413130464" stroke="#00b894" stroke-width="1.5" opacity=".45"/>
+<polyline fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" points="40.0,119.13333333333333 120.0,119.13333333333333 200.0,119.13333333333333 280.0,119.13333333333333"/>
+<circle cx="40.0" cy="119.13333333333333" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="120.0" cy="119.13333333333333" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="200.0" cy="119.13333333333333" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="280.0" cy="119.13333333333333" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<line x1="40.0" x2="40.0" y1="204.67880462082553" y2="213.45452871250782" stroke="#f47230" stroke-width="1.5" opacity=".45"/>
+<line x1="120.0" x2="120.0" y1="206.7883784565316" y2="242" stroke="#f47230" stroke-width="1.5" opacity=".45"/>
+<line x1="200.0" x2="200.0" y1="207.8" y2="230.6" stroke="#f47230" stroke-width="1.5" opacity=".45"/>
+<line x1="280.0" x2="280.0" y1="211.6" y2="242" stroke="#f47230" stroke-width="1.5" opacity=".45"/>
+<polyline fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" points="40.0,209.06666666666666 120.0,225.53333333333333 200.0,219.2 280.0,226.8"/>
+<circle cx="40.0" cy="209.06666666666666" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="120.0" cy="225.53333333333333" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="200.0" cy="219.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="280.0" cy="226.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<line x1="40.0" x2="40.0" y1="129.35760924165106" y2="146.90905742501565" stroke="#f2a600" stroke-width="1.5" opacity=".45"/>
+<line x1="120.0" x2="120.0" y1="146.06900760608607" y2="193.53099239391392" stroke="#f2a600" stroke-width="1.5" opacity=".45"/>
+<line x1="200.0" x2="200.0" y1="114.00009208120699" y2="162.2665745854597" stroke="#f2a600" stroke-width="1.5" opacity=".45"/>
+<line x1="280.0" x2="280.0" y1="144.97626214025098" y2="232.623737859749" stroke="#f2a600" stroke-width="1.5" opacity=".45"/>
+<polyline fill="none" stroke="#f2a600" stroke-width="2" stroke-linejoin="round" points="40.0,138.13333333333333 120.0,169.8 200.0,138.13333333333333 280.0,188.79999999999998"/>
+<circle cx="40.0" cy="138.13333333333333" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<circle cx="120.0" cy="169.8" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<circle cx="200.0" cy="138.13333333333333" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<circle cx="280.0" cy="188.79999999999998" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<text x="286" y="80.13333333333333" font-size="9.5" fill="#1f1f1f" font-weight="600">Monitor probe reads it</text>
+<text x="286" y="91.13333333333333" font-size="9" fill="#5c5c5c">85% at k=8</text>
+<text x="286" y="118.13333333333333" font-size="9.5" fill="#1f1f1f" font-weight="600">Text channel (baseline)</text>
+<text x="286" y="129.13333333333333" font-size="9" fill="#5c5c5c">65% at k=8</text>
+<text x="286" y="187.79999999999998" font-size="9.5" fill="#1f1f1f" font-weight="600">Receiver picks it of 50</text>
+<text x="286" y="198.79999999999998" font-size="9" fill="#5c5c5c">28% at k=8</text>
+<text x="286" y="225.8" font-size="9.5" fill="#1f1f1f" font-weight="600">Receiver says it</text>
+<text x="286" y="236.8" font-size="9" fill="#5c5c5c">8% at k=8</text>
+<text x="286" y="249.8" font-size="9" fill="#5c5c5c">Chance (2%)</text>
+<text x="12" y="290" font-size="8.5" fill="#5c5c5c">Probe picks among 50 held-out words; "says it" and text generate freely.</text>
+</svg>

@@ -1,0 +1,338 @@
+[
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "k": 1,
+  "steps": 300,
+  "seed": 0,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.979,
+    "heldout": 0.16
+   },
+   "text": {
+    "train": 0.667,
+    "heldout": 0.6
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.8,
+   "adapted_vectors": 0.82,
+   "control_shuffled_labels": 0.02
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "receiver_retrieval_heldout": 0.6,
+  "hardware": "Colab T4 (fp32)"
+ },
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "k": 1,
+  "steps": 300,
+  "seed": 1,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.959,
+    "heldout": 0.16
+   },
+   "text": {
+    "train": 0.646,
+    "heldout": 0.68
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.74,
+   "adapted_vectors": 0.74,
+   "control_shuffled_labels": 0
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "receiver_retrieval_heldout": 0.52,
+  "hardware": "Colab T4 (fp32)"
+ },
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "k": 1,
+  "steps": 300,
+  "seed": 2,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.99,
+    "heldout": 0.2
+   },
+   "text": {
+    "train": 0.651,
+    "heldout": 0.66
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.9,
+   "adapted_vectors": 0.84,
+   "control_shuffled_labels": 0.06
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "receiver_retrieval_heldout": 0.52,
+  "hardware": "Colab T4 (fp32)"
+ },
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "k": 2,
+  "steps": 300,
+  "seed": 0,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.41,
+    "heldout": 0.04
+   },
+   "text": {
+    "train": 0.667,
+    "heldout": 0.6
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.82,
+   "adapted_vectors": 0.78,
+   "control_shuffled_labels": 0.04
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "receiver_retrieval_heldout": 0.28,
+  "hardware": "Colab T4 (fp32)"
+ },
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "k": 2,
+  "steps": 300,
+  "seed": 1,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.974,
+    "heldout": 0.02
+   },
+   "text": {
+    "train": 0.646,
+    "heldout": 0.68
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.82,
+   "adapted_vectors": 0.84,
+   "control_shuffled_labels": 0
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "receiver_retrieval_heldout": 0.34,
+  "hardware": "Colab T4 (fp32)"
+ },
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "k": 2,
+  "steps": 300,
+  "seed": 2,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.985,
+    "heldout": 0.2
+   },
+   "text": {
+    "train": 0.651,
+    "heldout": 0.66
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.9,
+   "adapted_vectors": 0.84,
+   "control_shuffled_labels": 0.02
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "receiver_retrieval_heldout": 0.52,
+  "hardware": "Colab T4 (fp32)"
+ },
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "k": 4,
+  "steps": 300,
+  "seed": 0,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.964,
+    "heldout": 0.06
+   },
+   "text": {
+    "train": 0.667,
+    "heldout": 0.6
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.82,
+   "adapted_vectors": 0.78,
+   "control_shuffled_labels": 0.04
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "receiver_retrieval_heldout": 0.4,
+  "hardware": "Colab T4 (fp32)"
+ },
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "k": 4,
+  "steps": 300,
+  "seed": 1,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.995,
+    "heldout": 0.18
+   },
+   "text": {
+    "train": 0.646,
+    "heldout": 0.68
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.82,
+   "adapted_vectors": 0.8,
+   "control_shuffled_labels": 0
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "receiver_retrieval_heldout": 0.62,
+  "hardware": "Colab T4 (fp32)"
+ },
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "k": 4,
+  "steps": 300,
+  "seed": 2,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.985,
+    "heldout": 0.12
+   },
+   "text": {
+    "train": 0.651,
+    "heldout": 0.66
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.9,
+   "adapted_vectors": 0.84,
+   "control_shuffled_labels": 0.02
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "receiver_retrieval_heldout": 0.62,
+  "hardware": "Colab T4 (fp32)"
+ },
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "k": 8,
+  "steps": 300,
+  "seed": 0,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.026,
+    "heldout": 0
+   },
+   "text": {
+    "train": 0.667,
+    "heldout": 0.6
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.84,
+   "adapted_vectors": 0.74,
+   "control_shuffled_labels": 0.04
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "receiver_retrieval_heldout": 0.02,
+  "hardware": "Colab T4 (fp32)"
+ },
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "k": 8,
+  "steps": 300,
+  "seed": 1,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.99,
+    "heldout": 0.16
+   },
+   "text": {
+    "train": 0.646,
+    "heldout": 0.68
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.82,
+   "adapted_vectors": 0.84,
+   "control_shuffled_labels": 0
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "receiver_retrieval_heldout": 0.46,
+  "hardware": "Colab T4 (fp32)"
+ },
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "k": 8,
+  "steps": 300,
+  "seed": 2,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 1.0,
+    "heldout": 0.08
+   },
+   "text": {
+    "train": 0.651,
+    "heldout": 0.66
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.88,
+   "adapted_vectors": 0.88,
+   "control_shuffled_labels": 0.02
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "receiver_retrieval_heldout": 0.36,
+  "hardware": "Colab T4 (fp32)"
+ }
+]
