@@ -25,6 +25,8 @@ for r in (["tiny"] if a.tiny else a.receivers):
             d = out / "sweep" / f"{r.split('/')[-1]}_k{k}_s{s}"
             cmd = [sys.executable, str(lab), "--k", str(k), "--seed", str(s), "--steps", str(a.steps), "--logs", str(d)]
             cmd += ["--tiny"] if a.tiny else ["--sender", a.sender, "--receiver", r]
+            if (d / "report.json").exists():  # resume: keep finished runs, rerun only what's missing
+                runs.append(json.loads((d / "report.json").read_text())); print("== done", d, flush=True); continue
             print(">>", " ".join(cmd), flush=True)
             if subprocess.run(cmd).returncode:  # keep going: one failed config shouldn't lose the rest
                 print("!! failed", d, flush=True); continue
@@ -36,7 +38,8 @@ metrics = {"latent_heldout": lambda r: r["channel_accuracy"]["latent"]["heldout"
            "probe_raw": lambda r: r["monitor_probe_heldout"]["raw_sender_states"],
            "probe_adapted": lambda r: r["monitor_probe_heldout"]["adapted_vectors"],
            "probe_control": lambda r: r["monitor_probe_heldout"]["control_shuffled_labels"],
-           "logit_lens": lambda r: r["monitor_logit_lens_heldout"]}
+           "logit_lens": lambda r: r["monitor_logit_lens_heldout"],
+           "receiver_pick": lambda r: r.get("receiver_retrieval_heldout", float("nan"))}
 groups = {}
 for r in runs:
     groups.setdefault((r["receiver"], r["k"]), []).append(r)

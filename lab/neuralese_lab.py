@@ -92,6 +92,17 @@ def batch_loss(receiver, tok, zs, words, dev):
     return F.cross_entropy(logits.flatten(0, 1), torch.stack(labels).flatten(), ignore_index=-100)
 
 
+def word_nll(receiver, tok, z, words, dev):
+    """Total negative log-likelihood of each candidate word after one latent message (lower = preferred)."""
+    emb = receiver.get_input_embeddings()
+    pre = recv_embeds(receiver, tok, z, dev)[0]
+    tgts = [ids(tok, " " + w, dev)[0] for w in words]
+    L = max(map(len, tgts))
+    xs = torch.stack([torch.cat([pre, emb(t), pre.new_zeros(L - len(t), pre.shape[-1])], 0) for t in tgts])
+    logp = receiver(inputs_embeds=xs).logits.float().log_softmax(-1)
+    return torch.stack([-logp[i, len(pre) - 1 + torch.arange(len(t), device=dev), t].sum() for i, t in enumerate(tgts)])
+
+
 @torch.no_grad()
 def greedy(model, tok, x, n=6):
     """Greedy decode from input embeddings; returns only the new text."""
@@ -171,7 +182,8 @@ def main():
         sender, stok, receiver, rtok = tiny_models()
     else:
         from transformers import AutoModelForCausalLM, AutoTokenizer
-        dt = torch.float32 if dev == "cpu" else (torch.bfloat16 if torch.cuda.is_bf16_supported(including_emulation=False) else torch.float16)
+        # fp16 overflowed SmolLM2 on a T4 (loss went NaN), so GPUs without bf16 run in fp32; these models are small
+        dt = torch.bfloat16 if dev == "cuda" and torch.cuda.is_bf16_supported(including_emulation=False) else torch.float32
         load = lambda n: (AutoModelForCausalLM.from_pretrained(n, dtype=dt), AutoTokenizer.from_pretrained(n))
         sender, stok = load(a.sender)
         receiver, rtok = (sender, stok) if a.receiver in (None, a.sender) else load(a.receiver)
@@ -189,6 +201,8 @@ def main():
     for step in range(a.steps):
         batch = random.sample(train, min(16, len(train)))
         loss = batch_loss(receiver, rtok, [adapter(msgs[w]) for w in batch], batch, dev)
+        if not torch.isfinite(loss):  # a NaN run would otherwise report 0% as if it were a result
+            raise SystemExit(f"loss became {loss.item()} at step {step}; numerical failure, no report written")
         opt.zero_grad(); loss.backward(); opt.step()
         if step % 50 == 0 or step == a.steps - 1:
             print(f"step {step:4d}  loss {loss.item():.3f}")
@@ -220,6 +234,9 @@ def main():
     probe["control_shuffled_labels"] = ridge_retrieval(torch.stack([msgs[w].flatten().cpu() for w in train]),
                                                        Ytr[torch.randperm(len(Ytr))],
                                                        torch.stack([msgs[w].flatten().cpu() for w in test]), Yte)
+    # Fair comparison: the receiver picks among the same held-out candidates the probe chooses from.
+    with torch.no_grad():
+        recv_pick = sum(int(test[int(word_nll(receiver, rtok, adapter(msgs[w]), test, dev).argmin())] == w) for w in test) / len(test)
     lens_hit = sum(any(w in t.lower() for t in r["logit_lens"]) for r in rows if r["split"] == "heldout") / len(test)
 
     mean = lambda v: round(sum(v) / max(len(v), 1), 3)
@@ -229,7 +246,8 @@ def main():
               "chance_heldout_probe": round(1 / len(test), 3), "seconds": round(time.time() - t0, 1),
               "channel_accuracy": {c: {s: mean(v) for s, v in d.items()} for c, d in acc.items()},
               "monitor_probe_heldout": {k: round(v, 3) for k, v in probe.items()},
-              "monitor_logit_lens_heldout": round(lens_hit, 3)}
+              "monitor_logit_lens_heldout": round(lens_hit, 3),
+              "receiver_retrieval_heldout": round(recv_pick, 3)}
     (logs / "report.json").write_text(json.dumps(report, indent=2))
     torch.save({"raw": msgs, "adapted": adapted, "train": train, "test": test}, logs / "messages.pt")
     print(json.dumps(report, indent=2))

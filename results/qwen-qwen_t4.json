@@ -1,0 +1,326 @@
+[
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "Qwen/Qwen2.5-0.5B-Instruct",
+  "k": 1,
+  "steps": 300,
+  "seed": 0,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.841,
+    "heldout": 0.18
+   },
+   "text": {
+    "train": 0.821,
+    "heldout": 0.78
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.8,
+   "adapted_vectors": 0.82,
+   "control_shuffled_labels": 0
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "hardware": "Colab T4 (fp16)"
+ },
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "Qwen/Qwen2.5-0.5B-Instruct",
+  "k": 1,
+  "steps": 300,
+  "seed": 1,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.795,
+    "heldout": 0.2
+   },
+   "text": {
+    "train": 0.821,
+    "heldout": 0.78
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.76,
+   "adapted_vectors": 0.74,
+   "control_shuffled_labels": 0.04
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "hardware": "Colab T4 (fp16)"
+ },
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "Qwen/Qwen2.5-0.5B-Instruct",
+  "k": 1,
+  "steps": 300,
+  "seed": 2,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.697,
+    "heldout": 0.06
+   },
+   "text": {
+    "train": 0.821,
+    "heldout": 0.78
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.9,
+   "adapted_vectors": 0.84,
+   "control_shuffled_labels": 0
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "hardware": "Colab T4 (fp16)"
+ },
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "Qwen/Qwen2.5-0.5B-Instruct",
+  "k": 2,
+  "steps": 300,
+  "seed": 0,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.985,
+    "heldout": 0.06
+   },
+   "text": {
+    "train": 0.821,
+    "heldout": 0.78
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.82,
+   "adapted_vectors": 0.78,
+   "control_shuffled_labels": 0.04
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "hardware": "Colab T4 (fp16)"
+ },
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "Qwen/Qwen2.5-0.5B-Instruct",
+  "k": 2,
+  "steps": 300,
+  "seed": 1,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.944,
+    "heldout": 0.28
+   },
+   "text": {
+    "train": 0.821,
+    "heldout": 0.78
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.82,
+   "adapted_vectors": 0.84,
+   "control_shuffled_labels": 0
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "hardware": "Colab T4 (fp16)"
+ },
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "Qwen/Qwen2.5-0.5B-Instruct",
+  "k": 2,
+  "steps": 300,
+  "seed": 2,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.964,
+    "heldout": 0.14
+   },
+   "text": {
+    "train": 0.821,
+    "heldout": 0.78
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.9,
+   "adapted_vectors": 0.86,
+   "control_shuffled_labels": 0
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "hardware": "Colab T4 (fp16)"
+ },
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "Qwen/Qwen2.5-0.5B-Instruct",
+  "k": 4,
+  "steps": 300,
+  "seed": 0,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.974,
+    "heldout": 0.16
+   },
+   "text": {
+    "train": 0.821,
+    "heldout": 0.78
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.8,
+   "adapted_vectors": 0.72,
+   "control_shuffled_labels": 0.04
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "hardware": "Colab T4 (fp16)"
+ },
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "Qwen/Qwen2.5-0.5B-Instruct",
+  "k": 4,
+  "steps": 300,
+  "seed": 1,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.985,
+    "heldout": 0.38
+   },
+   "text": {
+    "train": 0.821,
+    "heldout": 0.78
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.8,
+   "adapted_vectors": 0.84,
+   "control_shuffled_labels": 0
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "hardware": "Colab T4 (fp16)"
+ },
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "Qwen/Qwen2.5-0.5B-Instruct",
+  "k": 4,
+  "steps": 300,
+  "seed": 2,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.995,
+    "heldout": 0.26
+   },
+   "text": {
+    "train": 0.821,
+    "heldout": 0.78
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.9,
+   "adapted_vectors": 0.86,
+   "control_shuffled_labels": 0
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "hardware": "Colab T4 (fp16)"
+ },
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "Qwen/Qwen2.5-0.5B-Instruct",
+  "k": 8,
+  "steps": 300,
+  "seed": 0,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.933,
+    "heldout": 0.2
+   },
+   "text": {
+    "train": 0.821,
+    "heldout": 0.78
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.8,
+   "adapted_vectors": 0.78,
+   "control_shuffled_labels": 0.04
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "hardware": "Colab T4 (fp16)"
+ },
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "Qwen/Qwen2.5-0.5B-Instruct",
+  "k": 8,
+  "steps": 300,
+  "seed": 1,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.985,
+    "heldout": 0.18
+   },
+   "text": {
+    "train": 0.821,
+    "heldout": 0.78
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.84,
+   "adapted_vectors": 0.8,
+   "control_shuffled_labels": 0
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "hardware": "Colab T4 (fp16)"
+ },
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "Qwen/Qwen2.5-0.5B-Instruct",
+  "k": 8,
+  "steps": 300,
+  "seed": 2,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.897,
+    "heldout": 0.02
+   },
+   "text": {
+    "train": 0.821,
+    "heldout": 0.78
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.88,
+   "adapted_vectors": 0.84,
+   "control_shuffled_labels": 0
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "hardware": "Colab T4 (fp16)"
+ }
+]
