@@ -1,0 +1,6 @@
+[
+  {"name": "qwen-7b", "base_url": "https://router.huggingface.co/v1", "model": "Qwen/Qwen2.5-7B-Instruct", "key_env": "HF_TOKEN"},
+  {"name": "llama-8b", "base_url": "https://router.huggingface.co/v1", "model": "meta-llama/Llama-3.1-8B-Instruct", "key_env": "HF_TOKEN"},
+  {"name": "claude", "base_url": "https://api.anthropic.com/v1", "model": "claude-sonnet-5-5", "key_env": "ANTHROPIC_API_KEY"},
+  {"name": "local", "base_url": "http://localhost:11434/v1", "model": "qwen2.5:7b"}
+]

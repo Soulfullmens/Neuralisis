@@ -1,0 +1,5 @@
+hub.db
+logs/
+hub/models.json
+__pycache__/
+*.pt
