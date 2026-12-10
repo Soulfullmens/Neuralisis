@@ -57,8 +57,8 @@ Three observations:
 
 - Tiny models, one task (single nouns), 50 held-out words (one word = 2 points), high seed variance.
 - The monitor is **supervised**: it needs labeled messages. Real monitors often won't have labels.
-- **Nobody is trying to hide.** The sender is frozen and not optimized against monitors. This is
-  the easy case for oversight.
+- In the main results, **nobody is trying to hide**: the easy case for oversight. The hiding test
+  below is small (2 seeds, one attack) and its opponent monitor may have been weak.
 
 ## Can the sender hide?
 
