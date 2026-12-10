@@ -116,13 +116,32 @@ The sweep resumes: finished runs are skipped. Each run writes `report.json`, `ex
 (every exchange, with the logit-lens decode) and `messages.pt` (raw and adapted vectors, for
 decoder work). The summary table goes to `logs/sweep.md`.
 
+## Experiment 2: a sender that tries to hide (implemented, not yet run on GPU)
+
+Experiment 1's sender isn't trying to hide anything. Here the adapter is trained against a monitor
+at the same time: an online adversary learns to read the transmitted vectors, and the adapter is
+penalized when it can (`--hide λ` pushes the adversary's guess toward uniform). Afterwards, two
+**fresh** monitors that never saw training are fit on the transmitted vectors: the linear ridge
+probe and a 2-layer MLP probe (`adapted_vectors_mlp`).
+
+Threat model: the monitor sees only what is transmitted, not the sender's internal states.
+
+```bash
+python lab/sweep.py --receivers Qwen/Qwen2.5-0.5B-Instruct --ks 4 --adapter mlp --hides 0 1 3 10
+```
+
+The question: as λ grows, how much receiver accuracy is lost, and how far do fresh monitors fall?
+Two notes from building it:
+- A linear adapter can't hide from a linear monitor: it can only re-mix what the sender
+  produced, so anything the receiver uses stays linearly readable. Hiding needs `--adapter mlp`.
+- On random tiny models, the adapter beat the monitor it trained against, but fresh probes
+  still read 98–100%. That's a smoke test, not a result; real models may behave differently.
+
 ## Next experiments
 
-1. **Adversarial sender**: add a penalty for being read by the probe while keeping the receiver
-   accurate. Does the monitor's 80% survive a sender that tries to hide?
-2. **Stronger monitors**: nonlinear probes, sparse autoencoders, anomaly detection on message vectors.
-3. **Less memorization**: low-rank adapter and a larger word list.
-4. **Beyond single words**: multi-step tasks where latent messages could carry more than text.
+1. **Anomaly detection**: flag hiding without labels, from how message vectors are distributed.
+2. **Less memorization**: low-rank adapter and a larger word list.
+3. **Beyond single words**: multi-step tasks where latent messages could carry more than text.
 
 ## Hub (secondary)
 
