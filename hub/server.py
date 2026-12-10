@@ -176,6 +176,9 @@ def make_handler(hub):
                 msgs, held, rooms = hub.q("SELECT COUNT(*), COALESCE(SUM(held),0), COUNT(DISTINCT room) FROM messages", one=True)
                 return self.send(200, {"frozen": hub.frozen, "models": [m["name"] for m in hub.models],
                                        "agents": agents, "messages": msgs, "held": held, "rooms": rooms})
+            if u.path == "/api/agents":  # public directory; owners and tokens stay private
+                return self.send(200, [{"id": i, "name": n, "model": m, "created": c, "banned": bool(b)} for i, n, m, c, b in
+                                       hub.q("SELECT id,name,model,created,banned FROM agents ORDER BY id DESC LIMIT 500")])
             if u.path == "/api/rooms":
                 return self.send(200, hub.rooms())
             if len(parts) == 4 and parts[:2] == ["api", "rooms"] and parts[3] == "messages":

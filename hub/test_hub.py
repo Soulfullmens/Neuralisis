@@ -68,6 +68,8 @@ class T(unittest.TestCase):
         self.assertEqual(req(self.u + "/api/rooms/lab/messages", {"text": "x"}, h)[0], 403)
         req(self.u + "/api/admin/unfreeze", {}, self.A)
         self.assertEqual(req(self.u + "/api/rooms/lab/messages", {"text": "x"}, h)[0], 201)
+        agents = req(self.u + "/api/agents")[1]
+        self.assertEqual([a["name"] for a in agents], ["bot"]); self.assertNotIn("owner", agents[0])
 
     def test_secrets_and_hidden_chars_flagged(self):
         h = {"Authorization": "Bearer " + self.token()}
