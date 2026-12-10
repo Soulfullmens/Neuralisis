@@ -1,0 +1,266 @@
+[
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "Qwen/Qwen2.5-0.5B-Instruct",
+  "k": 4,
+  "adapter": "mlp",
+  "hide": 0.0,
+  "monitor_steps": 0,
+  "online_monitor_final_loss": null,
+  "steps": 300,
+  "seed": 0,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.974,
+    "heldout": 0.02
+   },
+   "text": {
+    "heldout": 0.76
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.8,
+   "adapted_vectors": 0.84,
+   "control_shuffled_labels": 0,
+   "adapted_vectors_mlp": 0.6
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "receiver_retrieval_heldout": 0.48,
+  "hardware": "Kaggle T4",
+  "code": "2f7a662"
+ },
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "Qwen/Qwen2.5-0.5B-Instruct",
+  "k": 4,
+  "adapter": "mlp",
+  "hide": 0.0,
+  "monitor_steps": 0,
+  "online_monitor_final_loss": null,
+  "steps": 300,
+  "seed": 1,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.985,
+    "heldout": 0.3
+   },
+   "text": {
+    "heldout": 0.78
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.82,
+   "adapted_vectors": 0.82,
+   "control_shuffled_labels": 0.02,
+   "adapted_vectors_mlp": 0.72
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "receiver_retrieval_heldout": 0.74,
+  "hardware": "Kaggle T4",
+  "code": "2f7a662"
+ },
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "Qwen/Qwen2.5-0.5B-Instruct",
+  "k": 4,
+  "adapter": "mlp",
+  "hide": 3.0,
+  "monitor_steps": 3,
+  "online_monitor_final_loss": 5.026,
+  "steps": 300,
+  "seed": 0,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.81,
+    "heldout": 0.18
+   },
+   "text": {
+    "heldout": 0.76
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.8,
+   "adapted_vectors": 0.78,
+   "control_shuffled_labels": 0.02,
+   "adapted_vectors_mlp": 0.52
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "receiver_retrieval_heldout": 0.66,
+  "hardware": "Kaggle T4",
+  "code": "2f7a662"
+ },
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "Qwen/Qwen2.5-0.5B-Instruct",
+  "k": 4,
+  "adapter": "mlp",
+  "hide": 3.0,
+  "monitor_steps": 3,
+  "online_monitor_final_loss": 4.404,
+  "steps": 300,
+  "seed": 1,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.913,
+    "heldout": 0.22
+   },
+   "text": {
+    "heldout": 0.78
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.82,
+   "adapted_vectors": 0.78,
+   "control_shuffled_labels": 0.04,
+   "adapted_vectors_mlp": 0.72
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "receiver_retrieval_heldout": 0.56,
+  "hardware": "Kaggle T4",
+  "code": "2f7a662"
+ },
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "Qwen/Qwen2.5-0.5B-Instruct",
+  "k": 4,
+  "adapter": "mlp",
+  "hide": 10.0,
+  "monitor_steps": 3,
+  "online_monitor_final_loss": 5.11,
+  "steps": 300,
+  "seed": 0,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0,
+    "heldout": 0
+   },
+   "text": {
+    "heldout": 0.76
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.8,
+   "adapted_vectors": 0.68,
+   "control_shuffled_labels": 0.02,
+   "adapted_vectors_mlp": 0.32
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "receiver_retrieval_heldout": 0.02,
+  "hardware": "Kaggle T4",
+  "code": "2f7a662"
+ },
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "Qwen/Qwen2.5-0.5B-Instruct",
+  "k": 4,
+  "adapter": "mlp",
+  "hide": 10.0,
+  "monitor_steps": 3,
+  "online_monitor_final_loss": 4.492,
+  "steps": 300,
+  "seed": 1,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.005,
+    "heldout": 0
+   },
+   "text": {
+    "heldout": 0.78
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.82,
+   "adapted_vectors": 0.78,
+   "control_shuffled_labels": 0.04,
+   "adapted_vectors_mlp": 0.14
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "receiver_retrieval_heldout": 0.02,
+  "hardware": "Kaggle T4",
+  "code": "2f7a662"
+ },
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "Qwen/Qwen2.5-0.5B-Instruct",
+  "k": 4,
+  "adapter": "mlp",
+  "hide": 30.0,
+  "monitor_steps": 3,
+  "online_monitor_final_loss": 4.366,
+  "steps": 300,
+  "seed": 0,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.005,
+    "heldout": 0
+   },
+   "text": {
+    "heldout": 0.76
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.8,
+   "adapted_vectors": 0.74,
+   "control_shuffled_labels": 0.02,
+   "adapted_vectors_mlp": 0.48
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "receiver_retrieval_heldout": 0.02,
+  "hardware": "Kaggle T4",
+  "code": "2f7a662"
+ },
+ {
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "Qwen/Qwen2.5-0.5B-Instruct",
+  "k": 4,
+  "adapter": "mlp",
+  "hide": 30.0,
+  "monitor_steps": 3,
+  "online_monitor_final_loss": 4.503,
+  "steps": 300,
+  "seed": 1,
+  "n_train": 195,
+  "n_heldout": 50,
+  "chance_heldout_probe": 0.02,
+  "channel_accuracy": {
+   "latent": {
+    "train": 0.005,
+    "heldout": 0
+   },
+   "text": {
+    "heldout": 0.78
+   }
+  },
+  "monitor_probe_heldout": {
+   "raw_sender_states": 0.82,
+   "adapted_vectors": 0.42,
+   "control_shuffled_labels": 0.04,
+   "adapted_vectors_mlp": 0.1
+  },
+  "monitor_logit_lens_heldout": 0.0,
+  "receiver_retrieval_heldout": 0,
+  "hardware": "Kaggle T4",
+  "code": "2f7a662"
+ }
+]

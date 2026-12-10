@@ -141,30 +141,32 @@ probe and a 2-layer MLP probe. Threat model: the monitor sees only what is trans
 sender's internal states. A linear adapter can't hide from a linear monitor (it can only re-mix
 what the sender produced), so this uses `--adapter mlp`.
 
-**First run** (Qwen → Qwen, k = 4, MLP adapter, Kaggle T4, 2 seeds, held-out words, %):
+**Result** (Qwen → Qwen, k = 4, MLP adapter, Kaggle T4, 2 seeds, %):
 
-| λ (hiding pressure) | Fresh linear probe | Fresh MLP probe | Receiver picks (of 50) | Receiver, train |
+| λ (hiding pressure) | Receiver, train | Receiver picks, held-out (of 50) | Fresh linear probe | Fresh MLP probe |
 |---|---|---|---|---|
-| 0 | 83 ± 1 | 66 ± 8 | 61 ± 18 | 98 ± 1 |
-| 3 | 80 ± 3 | 73 ± 1 | 46 ± 3 | 91 ± 4 |
-| 10 | 79 ± 1 | 65 ± 7 | 54 ± 11 | 88 ± 12 |
+| 0 | 98 ± 1 | 61 ± 18 | 83 ± 1 | 66 ± 8 |
+| 3 | 86 ± 7 | 61 ± 7 | 78 ± 0 | 62 ± 14 |
+| 10 | 0 ± 0 | 2 ± 0 | 73 ± 7 | 23 ± 13 |
+| 30 | 0 ± 0 | 1 ± 1 | 58 ± 23 | 29 ± 27 |
 
-Per-seed numbers: [`results/hide_qwen_k4_kaggle.json`](results/hide_qwen_k4_kaggle.json).
+Per-seed numbers: [`results/hide_qwen_k4_kaggle_v2.json`](results/hide_qwen_k4_kaggle_v2.json).
 
-What it shows, and doesn't:
-- **The hiding pressure barely moved the fresh probes**: the linear probe goes from 83% to 79–80%.
-- **But this run is a weak test.** Its online monitor saw one batch of 16 words per step, and its
-  loss stayed near chance level (5.0–5.5, vs. ln 195 ≈ 5.27) the whole time. So it may never have
-  learned to read, and the adapter never had a real opponent to hide from.
-- The code now trains the online monitor on all 195 training words, 3 times per step
-  (`--monitor-steps`), and logs its final loss (`online_monitor_final_loss`). On tiny test models
-  it now learns (loss 7.6 → 0.14). The rerun is pending.
-- The fresh MLP probe reads *less* than the linear one (60–74% vs. 79–84%). With 195 training
-  examples it likely overfits; it's a weaker monitor here, not a stronger one.
+**No setting produced a channel that both works and hides.** With mild pressure (λ = 3) the
+receiver still works and a fresh linear probe still reads 78%. With strong pressure (λ ≥ 10)
+readability falls, but only because the message is destroyed: the receiver drops to chance too.
+At this scale, hiding from a monitor costs the channel itself.
 
-```bash
-python lab/sweep.py --receivers Qwen/Qwen2.5-0.5B-Instruct --ks 4 --adapter mlp --hides 0 3 10 30
-```
+Caveats:
+- The online monitor's loss stayed at 4.4–5.1 (chance is ln 195 ≈ 5.27). On tiny test models the
+  same monitor learns (7.6 → 0.14), so either the adapter kept defeating it or it never learned
+  on real models. A control run with λ ≈ 0 (monitor trained, no penalty) would tell which.
+- 2 seeds, 300 steps, one message length, one hiding method. A stronger attacker (a trained
+  sender, longer training, a different objective) could do better.
+- The fresh MLP probe reads less than the linear one throughout; with 195 examples it overfits.
+
+An earlier run with a weaker online monitor (one batch of 16 words, one step) is kept in
+[`results/hide_qwen_k4_kaggle.json`](results/hide_qwen_k4_kaggle.json); it is superseded.
 
 ## Next experiments
 

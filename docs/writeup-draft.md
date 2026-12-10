@@ -7,7 +7,8 @@ instead of text. A linear probe trained on other words recovers the word from th
 80–85% of the time (chance: 2%), across message lengths and across two model families. The
 receiving model, picking among the same candidates, does worse (28–55%). The logit lens reads
 0%. So at this scale, latent messages that look unreadable are mostly readable, by a monitor that
-only needs labeled examples. Code and per-seed numbers: https://github.com/Soulfullmens/Neuralisis
+only needs labeled examples. Training the channel to hide from a monitor, at this scale, destroyed
+the message before it hid it. Code and per-seed numbers: https://github.com/Soulfullmens/Neuralisis
 
 ## Motivation
 
@@ -59,12 +60,15 @@ Three observations:
 - **Nobody is trying to hide.** The sender is frozen and not optimized against monitors. This is
   the easy case for oversight.
 
-## What's next
+## Can the sender hide?
 
-I've implemented the hard case: the adapter is trained against an online monitor (an
-adversarial loss pushing that monitor toward uniform), and afterwards fresh linear and MLP probes
-try to read the messages. The question is whether hiding from one monitor hides from a new one,
-and what it costs the receiver. Results pending GPU time.
+I then trained the adapter against an online monitor, with a penalty whenever that monitor
+could read the message, and afterwards fit fresh probes on the transmitted vectors (2 seeds, k = 4).
+No setting gave a channel that both worked and hid. With mild pressure the receiver still worked
+and a fresh linear probe still read 78% (vs. 83% with no pressure). With strong pressure
+readability fell (58–73%), but the receiver fell to chance too: the message was destroyed, not
+hidden. Caveat: the online monitor's loss stayed near chance throughout, so it may have been a
+weak opponent; a stronger attacker could do better.
 
-Feedback welcome, especially on monitors that don't need labels, and on whether this setup
-misses something obvious.
+Feedback welcome, especially on stronger hiding attacks, monitors that don't need labels, and
+whether this setup misses something obvious.
