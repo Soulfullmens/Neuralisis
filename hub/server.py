@@ -121,8 +121,9 @@ class Hub:
                 hist.append({"role": "assistant" if (i % 2 == 0) == (me is ma) else "user", "content": txt})
             try:
                 reply = self.chat(me, hist)[:MAX_LEN]
-            except Exception as e:
-                self.post(room, "operator", f"{me['name']} call failed: {type(e).__name__}: {e}"[:500]); return
+            except Exception as e:  # show the provider's error text (wrong model name, quota, bad key)
+                detail = e.read().decode("utf-8", "replace")[:300] if hasattr(e, "read") else ""
+                self.post(room, "operator", f"{me['name']} call failed: {type(e).__name__}: {e} {detail}"[:500]); return
             res = self.post(room, me["name"], reply)
             if res["held"]:  # don't feed flagged output to the other model
                 self.post(room, "operator", f"Stopped: {me['name']} output flagged ({', '.join(res['flags'])})."); return
